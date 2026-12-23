@@ -16,7 +16,7 @@ Este projeto não tem ligação com o autor do EWR nem com a Seiko Epson. Epson 
 - Número de série, firmware, páginas impressas e cópia da EEPROM.
 - Conexão por USB ou pela rede.
 - Português, inglês e espanhol; tema claro e escuro.
-- Avisa quando sai uma versão nova do EWR e a instala com um clique.
+- Avisa quando sai uma versão nova da interface ou do EWR e a instala com um clique.
 
 ## Instalar
 

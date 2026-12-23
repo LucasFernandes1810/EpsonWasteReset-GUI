@@ -18,6 +18,6 @@ Copy-Item build\zip\EWR\ewr.exe, build\zip\EWR\database.json build\engine
 
 dotnet publish src -c Release -r win-x64 --self-contained true -p:DebugType=none -o build\app
 if ($LASTEXITCODE) { throw 'dotnet publish falhou.' }
-& $Iscc /Q "/DEngineDir=$PSScriptRoot\build\engine" installer.iss
+& $Iscc /Q "/DEngineDir=$PSScriptRoot\build\engine" "/DEngineVersion=$EwrVersion" installer.iss
 if ($LASTEXITCODE) { throw 'O Inno Setup falhou.' }
 Get-FileHash build\EWR-Setup.exe -Algorithm SHA256 | Format-List Path, Hash

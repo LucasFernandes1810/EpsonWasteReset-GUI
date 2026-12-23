@@ -90,19 +90,22 @@ public partial class MainWindow : Window
     void ShowUpdate()
     {
         UpdateBar.Visibility = _newer is null ? Visibility.Collapsed : Visibility.Visible;
-        if (_newer is not null) UpdateText.Text = T("update.text", _newer.Version, _engine!.Version) + (_newer.Url is null ? " " + T("update.manual") : "");
+        if (_newer is not null) UpdateText.Text = _newer.IsInterface ? T("update.interface", _newer.Version, Updates.Interface)
+            : T("update.text", _newer.Version, _engine!.Version) + (_newer.Url is null ? " " + T("update.manual") : "");
         UpdateButton.Visibility = _newer?.Url is null ? Visibility.Collapsed : Visibility.Visible;
     }
 
     async void OnUpdate(object sender, RoutedEventArgs e)
     {
         if (_busy || _newer is not { Url: not null } release) return;
+        if (release.IsInterface && !Dialog.Ask(this, T("update.q"), T("update.closing", release.Version), T("update.now"))) return;
         var cancel = Begin("s.updating", acts: false);
         string? problem;
         try
         {
             var progress = new Progress<double>(percent => { Bar.IsIndeterminate = percent >= 100; Bar.Maximum = 100; Bar.Value = percent; });
-            problem = await Updates.InstallAsync(release, _engine!.Folder, progress, cancel);
+            problem = release.IsInterface ? await Updates.StartSetupAsync(release, progress, cancel)
+                : await Updates.InstallEngineAsync(release, _engine!.Folder, progress, cancel);
         }
         finally { End(); }
 
@@ -114,7 +117,12 @@ public partial class MainWindow : Window
         if (problem is not null)
         {
             SetStatus("s.failed");
-            ShowError(T(problem) + "\n\n" + T("update.kept", _engine.Version));
+            ShowError(T(problem) + "\n\n" + T("update.kept", release.IsInterface ? Updates.Interface : _engine!.Version));
+            return;
+        }
+        if (release.IsInterface)
+        {
+            Application.Current.Shutdown();
             return;
         }
         _newer = null;
@@ -124,7 +132,7 @@ public partial class MainWindow : Window
         Dialog.Show(this, T("ready.title"), T("update.done", release.Version));
     }
 
-    void OnUpdatePage(object sender, RoutedEventArgs e) => OpenFolder(Updates.Page);
+    void OnUpdatePage(object sender, RoutedEventArgs e) => OpenFolder(_newer!.Page);
 
     void OnUpdateClose(object sender, RoutedEventArgs e)
     {
@@ -154,7 +162,7 @@ public partial class MainWindow : Window
         for (var i = 0; i < backups.Length; i++) BackupGrid.Columns[i].Header = T(backups[i]);
         InfoGrid.Columns[0].Header = T("col.item");
         InfoGrid.Columns[1].Header = T("col.value");
-        Title = _engine?.Version is { } version ? $"EWR {version} - {T("app")}" : $"EWR - {T("app")}";
+        Title = $"EWR {_engine?.Version} - {T("app")} (EWR-GUI {Updates.Interface})".Replace("  ", " ");
     }
 
     // ---------------------------------------------------------------- setup
@@ -181,7 +189,8 @@ public partial class MainWindow : Window
         LoadModels();
         LoadBackups();
         await SearchAsync(quiet: true);
-        _newer = await Updates.NewerThanAsync(_engine.Version);
+        // The interface first: its setup brings an engine along.
+        _newer = await Updates.NewInterfaceAsync() ?? await Updates.NewEngineAsync(_engine.Version);
         ShowUpdate();
     }
 
