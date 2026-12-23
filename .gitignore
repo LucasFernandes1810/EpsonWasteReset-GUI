@@ -1,0 +1,16 @@
+# Gerados pela compilação
+bin/
+obj/
+build/
+.vs/
+*.user
+
+# Dados de impressoras: contêm números de série
+backups/
+ewr_dump_*.txt
+ewr_trace.log
+*.anterior
+
+# O motor é baixado do projeto original, nunca guardado aqui
+ewr.exe
+database.json
