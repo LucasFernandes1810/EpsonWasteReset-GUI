@@ -138,6 +138,7 @@
           <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
             <Button Content="{DynamicResource t.log.copy}" Click="OnCopyLog"/>
             <Button Content="{DynamicResource t.log.open}" Click="OnOpenFolder"/>
+            <Button Content="{DynamicResource t.log.project}" ToolTip="{DynamicResource t.log.project.tip}" Click="OnProjectPage"/>
           </WrapPanel>
           <TextBox x:Name="LogBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12" Padding="6" TextWrapping="Wrap"
                    VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{DynamicResource t.tab.log}"/>

@@ -667,5 +667,7 @@ public partial class MainWindow : Window
 
     void OnOpenFolder(object sender, RoutedEventArgs e) => OpenFolder(_engine!.Folder);
 
+    void OnProjectPage(object sender, RoutedEventArgs e) => OpenFolder("https://github.com/LucasFernandes1810/EpsonWasteReset-GUI");
+
     static void OpenFolder(string folder) => Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true })?.Dispose();
 }

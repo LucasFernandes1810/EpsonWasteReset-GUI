@@ -20,7 +20,7 @@ Este projeto não tem ligação com o autor do EWR nem com a Seiko Epson. Epson 
 
 ## Instalar
 
-Baixe o `EWR-Setup.exe` na página de Releases. Funciona no Windows 10 e 11 de 64 bits e não precisa de administrador.
+Baixe o `EWR-Setup.exe` na página de [Releases](https://github.com/LucasFernandes1810/EpsonWasteReset-GUI/releases/latest). Funciona no Windows 10 e 11 de 64 bits e não precisa de administrador.
 Como o instalador não tem assinatura digital, o Windows pode mostrar um aviso.
 
 ## Antes de usar

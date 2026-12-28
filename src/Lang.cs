@@ -157,6 +157,8 @@ public static class Lang
         unread = Não lido | Not read | No leído
         log.copy = Copiar | Copy | Copiar
         log.open = Abrir pasta do ewr_trace.log | Open the ewr_trace.log folder | Abrir la carpeta de ewr_trace.log
+        log.project = Página do projeto no GitHub | Project page on GitHub | Página del proyecto en GitHub
+        log.project.tip = Para relatar um problema ou ver o código. Retire o número de série antes de publicar um registro. | To report a problem or see the code. Remove the serial number before posting a log. | Para informar un problema o ver el código. Quite el número de serie antes de publicar un registro.
         log.clipboard = A área de transferência está em uso. Tente de novo. | The clipboard is in use. Try again. | El portapapeles está en uso. Inténtelo de nuevo.
         log.models = Não foi possível ler os modelos do database.json: {0} | Could not read the models in database.json: {0} | No se pudieron leer los modelos de database.json: {0}
         auto = Detectar automaticamente | Detect automatically | Detectar automáticamente
