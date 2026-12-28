@@ -74,7 +74,8 @@ Um erro aqui pode danificar a impressora de alguém.
 3. Rodar `build.ps1` e testar o instalador por cima da versão anterior.
 4. Criar a Release com a tag `v<versão>` e o arquivo `EWR-Setup.exe`, com esse nome exato. Rascunhos e pré-lançamentos não chegam aos usuários.
 
-## Pendências
+## Situação
 
-- Tornar o repositório público: só quando o Lucas decidir.
-- Depois disso, publicar a 1.4.1 e testar a atualização da interface a partir de uma 1.4.0 instalada.
+- Repositório público desde dezembro de 2026. A `main` não pode ser apagada nem ter o histórico reescrito; o envio direto continua permitido.
+- A atualização da interface foi confirmada em uso real, da 1.4.0 para a 1.4.1.
+- O instalador não tem assinatura digital, então o SmartScreen pode avisar.
