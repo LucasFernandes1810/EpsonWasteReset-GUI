@@ -57,7 +57,7 @@ public static class Lang
         ip.tip = Endereço IP da impressora, por exemplo 192.168.1.100 | The printer's IP address, for example 192.168.1.100 | Dirección IP de la impresora, por ejemplo 192.168.1.100
         ip.use = Usar este IP | Use this IP | Usar esta IP
         ip.bad = Digite um endereço IP válido, por exemplo 192.168.1.100. | Enter a valid IP address, for example 192.168.1.100. | Escriba una dirección IP válida, por ejemplo 192.168.1.100.
-        updatedb = Atualizar banco de dados ao ler o status | Update the database when reading status | Actualizar la base de datos al leer el estado
+        updatedb = Atualizar banco de dados na primeira leitura | Update the database on the first reading | Actualizar la base de datos en la primera lectura
         cancel = Cancelar | Cancel | Cancelar
         ok = OK | OK | Aceptar
         tab.reset = Reset | Reset | Reset

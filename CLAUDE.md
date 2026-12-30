@@ -46,7 +46,7 @@ Um erro aqui pode danificar a impressora de alguém.
 - No reset, passar o `--model` confirmado, para que outra impressora interrompa a operação.
 - Chamar `RunAsync` com `acts: true` em tudo que age na impressora: isso esconde o botão Cancelar e impede fechar a janela. Nunca matar o motor durante uma gravação.
 - Sem linha `result`, o desfecho é desconhecido (`no_result`): não tratar como sucesso.
-- Só a leitura de status, com a caixa marcada, pode atualizar o banco de dados. As outras chamadas levam `--no-update`.
+- Só a leitura de status, com a caixa marcada, pode atualizar o banco de dados, uma vez por abertura do programa. As outras chamadas levam `--no-update`.
 - Registro, backups e cópias da EEPROM contêm o número de série. Não colocar no repositório, em issues nem em capturas de tela.
 
 ## Convenções
