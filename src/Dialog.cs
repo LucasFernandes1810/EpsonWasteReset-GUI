@@ -6,7 +6,7 @@ namespace EwrGui;
 /// <summary>A themed message, or a question whose safe answer is the default and which can ask for a typed word.</summary>
 public sealed class Dialog : Window
 {
-    Dialog(string title, string body, string? action, string? word)
+    Dialog(string title, string body, string? action, string? word, string? decline)
     {
         Title = title;
         Width = 520;
@@ -29,7 +29,7 @@ public sealed class Dialog : Window
 
         var ok = new Button { Content = action, Style = (Style)Application.Current.FindResource("DangerButton"), IsEnabled = word is null, Margin = new Thickness(0) };
         ok.Click += (_, _) => DialogResult = true;
-        var no = new Button { Content = Lang.T(action is null ? "ok" : "cancel"), IsCancel = true, IsDefault = true };
+        var no = new Button { Content = decline ?? Lang.T(action is null ? "ok" : "cancel"), IsCancel = true, IsDefault = true };
 
         if (word is not null)
         {
@@ -47,9 +47,9 @@ public sealed class Dialog : Window
         Content = panel;
     }
 
-    public static bool Ask(Window owner, string title, string body, string action, string? word = null) =>
-        new Dialog(title, body, action, word) { Owner = owner }.ShowDialog() == true;
+    public static bool Ask(Window owner, string title, string body, string action, string? word = null, string? decline = null) =>
+        new Dialog(title, body, action, word, decline) { Owner = owner }.ShowDialog() == true;
 
     public static void Show(Window owner, string title, string body) =>
-        new Dialog(title, body, null, null) { Owner = owner }.ShowDialog();
+        new Dialog(title, body, null, null, null) { Owner = owner }.ShowDialog();
 }

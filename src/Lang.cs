@@ -60,6 +60,8 @@ public static class Lang
         updatedb = Atualizar banco de dados ao ler o status | Update the database when reading status | Actualizar la base de datos al leer el estado
         cancel = Cancelar | Cancel | Cancelar
         ok = OK | OK | Aceptar
+        yes = Sim | Yes | Sí
+        no = Não | No | No
         tab.reset = Reset | Reset | Reset
         tab.maintenance = Manutenção | Maintenance | Mantenimiento
         tab.backups = Backups | Backups | Copias de seguridad
@@ -98,8 +100,6 @@ public static class Lang
         charge.b = Carga de tinta (Ink Charge)… | Ink Charge… | Carga de tinta (Ink Charge)…
         charge.q = Fazer a carga de tinta (Ink Charge)? | Run the Ink Charge? | ¿Hacer la carga de tinta (Ink Charge)?
         charge.body = Gasta MUITA tinta e enche bastante as almofadas. Confira se há tinta suficiente em todas as cores. | Uses A LOT of ink and fills the waste pads considerably. Check that every color has enough ink. | Gasta MUCHA tinta y llena bastante las almohadillas. Compruebe que haya tinta suficiente de todos los colores.
-        charge.ok = Fazer carga de tinta | Run Ink Charge | Hacer carga de tinta
-        charge.word = CARGA | CHARGE | CARGA
         maint.body = Conexão: {0}\nModelo: {1}\n\n{2}\n\nNão desligue a impressora durante o processo. | Connection: {0}\nModel: {1}\n\n{2}\n\nDo not turn the printer off during the process. | Conexión: {0}\nModelo: {1}\n\n{2}\n\nNo apague la impresora durante el proceso.
         maint.done = A impressora terminou. | The printer has finished. | La impresora ha terminado.
         backup.p = Antes de cada gravação, o EWR salva os valores anteriores. Restaurar um backup desfaz o reset: se as almofadas estavam cheias, a impressora voltará a avisar. | EWR saves the previous values before every write. Restoring a backup undoes the reset: if the pads were full, the printer will say so again. | Antes de cada escritura, EWR guarda los valores anteriores. Restaurar una copia deshace el reset: si las almohadillas estaban llenas, la impresora volverá a avisar.

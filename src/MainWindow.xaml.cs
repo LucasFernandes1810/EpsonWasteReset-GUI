@@ -527,11 +527,11 @@ public partial class MainWindow : Window
     }
 
     async void OnPowerClean(object sender, RoutedEventArgs e) =>
-        await MaintainAsync(T("charge.q"), T("charge.body"), T("charge.ok"), T("charge.word"), "--power-clean");
+        await MaintainAsync(T("charge.q"), T("charge.body"), T("yes"), T("no"), "--power-clean");
 
-    async Task MaintainAsync(string title, string body, string action, string? word, params string[] command)
+    async Task MaintainAsync(string title, string body, string action, string? decline, params string[] command)
     {
-        if (!Dialog.Ask(this, title, T("maint.body", PrinterBox.SelectedItem, ModelBox.Text, body), action, word)) return;
+        if (!Dialog.Ask(this, title, T("maint.body", PrinterBox.SelectedItem, ModelBox.Text, body), action, decline: decline)) return;
         var result = await RunAsync("s.working", true, ReadArgs(command).Concat(["--yes", "--no-update"]));
         if (result is null) return;
         ClearStatus("stale.changed");
