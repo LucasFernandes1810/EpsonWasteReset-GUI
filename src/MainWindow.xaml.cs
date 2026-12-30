@@ -289,7 +289,7 @@ public partial class MainWindow : Window
 
     void SetIdle(bool idle) =>
         ConnectionPanel.IsEnabled = StatusButton.IsEnabled = WasteButton.IsEnabled = InkButton.IsEnabled = MaintenancePanel.IsEnabled =
-            BackupButtons.IsEnabled = InfoButton.IsEnabled = ChannelBox.IsEnabled = UpdateBar.IsEnabled = idle;
+            BackupButtons.IsEnabled = InfoButton.IsEnabled = FatalButton.IsEnabled = ChannelBox.IsEnabled = UpdateBar.IsEnabled = idle;
 
     void ShowProgress(JsonObject message)
     {
@@ -714,13 +714,25 @@ public partial class MainWindow : Window
 
     // ---------------------------------------------------------- information
 
-    async void OnInfo(object sender, RoutedEventArgs e)
+    async void OnInfo(object sender, RoutedEventArgs e) => await ReadInfoAsync();
+
+    async void OnFatal(object sender, RoutedEventArgs e)
+    {
+        // Always read again: an error may have happened since the last reading.
+        if (await ReadInfoAsync() && _info is { } data)
+            new FatalWindow(new FatalErrors(data, InfoSource(data))) { Owner = this }.ShowDialog();
+    }
+
+    InfoBytes InfoSource(JsonObject info) => new(Path.Combine(_engine!.Folder, "database.json"), info.Str("model") ?? "");
+
+    async Task<bool> ReadInfoAsync()
     {
         var result = await RunAsync("s.reading", false, ReadArgs("--info", "--no-update"));
-        if (result is null) return;
+        if (result is null) return false;
         _info = result.Ok ? result.Data : null;
+        if (_info is not null) InfoSource(_info).Fix(_info);
         RenderInfo();
-        Failed(result);
+        return !Failed(result);
     }
 
     /// <summary>The address of the selected network printer; null over USB, which has no web page to open.</summary>
@@ -743,8 +755,8 @@ public partial class MainWindow : Window
             new("Firmware", data.Str("firmware") ?? T("none")),
         };
         rows.AddRange(data.Items("counters").Select(c => KeyValuePair.Create(Texts.Counter(c.Str("key")), c.Num("value")?.ToString("N0", Lang.Culture) ?? T("unread"))));
-        rows.AddRange(data.Items("fatal_errors").Where(f => f.Num("code") is > 0).Select(f => KeyValuePair.Create(
-            T("info.fatal", Lang.Has("kind." + f.Str("kind")) ? T("kind." + f.Str("kind")) : f.Str("kind"), f.Num("slot")), $"0x{f.Num("code"):X2}")));
+        if (data.Items("fatal_errors").ToList() is { Count: > 0 } fatal)
+            rows.Add(new(T("info.fatal"), fatal.Count(f => f.Num("code") is > 0).ToString(Lang.Culture)));
         InfoGrid.ItemsSource = rows;
     }
 

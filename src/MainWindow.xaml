@@ -130,6 +130,7 @@
         <DockPanel Margin="18">
           <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
             <Button x:Name="InfoButton" Content="{DynamicResource t.info.read}" Click="OnInfo"/>
+            <Button x:Name="FatalButton" Content="{DynamicResource t.fatal.b}" ToolTip="{DynamicResource t.fatal.tip}" Click="OnFatal"/>
             <Button x:Name="PageButton" Content="{DynamicResource t.page.b}" IsEnabled="False" Click="OnPrinterPage"
                     ToolTip="{DynamicResource t.page.tip}" ToolTipService.ShowOnDisabled="True"/>
           </WrapPanel>

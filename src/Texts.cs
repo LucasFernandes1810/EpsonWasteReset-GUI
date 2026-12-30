@@ -9,6 +9,7 @@ public static class Texts
     public static string State(string? name) => Lookup("st.", name);
     public static string Color(string? name) => name is not null && Lang.Has("color." + name.ToLowerInvariant()) ? Lang.T("color." + name.ToLowerInvariant()) : name ?? "";
     public static string Counter(string? key) => Lookup("n.", key).Replace('_', ' ');
+    public static string Kind(string? kind) => Lookup("kind.", kind);
     public static string Pad(string? kind, string? name) => kind is "main" or "platen" ? Lang.T("pad." + kind) : name ?? Lang.T("pad.other");
 
     public static string Error(EngineResult result)

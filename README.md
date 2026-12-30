@@ -14,6 +14,7 @@ Este projeto não tem ligação com o autor do EWR nem com a Seiko Epson. Epson 
 - Guarda um backup antes de cada gravação e permite restaurá-lo.
 - Teste de bicos (padrão comum ou alternativo), limpeza da cabeça e carga de tinta (Ink Charge).
 - Número de série, firmware e páginas impressas.
+- Histórico dos últimos erros fatais guardados pela impressora, com o significado dos códigos conhecidos.
 - Cópia da EEPROM, com uma tela para ver os valores e comparar duas cópias.
 - Conexão por USB ou pela rede, com atalho para a página de configuração da impressora na rede.
 - Português, inglês e espanhol; tema claro e escuro.

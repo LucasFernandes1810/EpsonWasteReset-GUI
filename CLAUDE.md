@@ -30,6 +30,8 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -Iscc <caminho> se o ISCC
 | `src/Engine.cs` | Executa o `ewr.exe` com `--json` e lê as linhas `hello`, `event` e `result` |
 | `src/MainWindow.xaml(.cs)` | A janela e todos os fluxos: status, reset, manutenção, backups, informações |
 | `src/Eeprom.cs`, `src/EepromWindow.xaml(.cs)` | Lê as cópias da EEPROM já salvas, mostra e compara; não usa a impressora |
+| `src/FatalErrors.cs`, `src/FatalWindow.xaml(.cs)` | Histórico de erros fatais: junta os códigos do `--info` aos significados dos manuais de serviço |
+| `src/InfoBytes.cs` | Corrige a ordem dos bytes dos contadores e erros do `--info`, trocada no `database.json` até o EWR 1.6.2 |
 | `src/Updates.cs` | Busca, confere e instala versões novas da interface e do motor |
 | `src/Lang.cs` | Todos os textos, em português, inglês e espanhol |
 | `src/Texts.cs` | Traduz os identificadores e códigos de erro do motor |
