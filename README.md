@@ -13,7 +13,8 @@ Este projeto não tem ligação com o autor do EWR nem com a Seiko Epson. Epson 
 - Mostra o nível das almofadas e da tinta, e zera os contadores, com confirmação antes e conferência depois.
 - Guarda um backup antes de cada gravação e permite restaurá-lo.
 - Teste de bicos (padrão comum ou alternativo), limpeza da cabeça e carga de tinta (Ink Charge).
-- Número de série, firmware, páginas impressas e cópia da EEPROM.
+- Número de série, firmware e páginas impressas.
+- Cópia da EEPROM, com uma tela para ver os valores e comparar duas cópias.
 - Conexão por USB ou pela rede, com atalho para a página de configuração da impressora na rede.
 - Português, inglês e espanhol; tema claro e escuro.
 - Avisa quando sai uma versão nova da interface ou do EWR e a instala com um clique.

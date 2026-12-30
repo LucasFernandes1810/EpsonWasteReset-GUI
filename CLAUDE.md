@@ -29,6 +29,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -Iscc <caminho> se o ISCC
 | --- | --- |
 | `src/Engine.cs` | Executa o `ewr.exe` com `--json` e lê as linhas `hello`, `event` e `result` |
 | `src/MainWindow.xaml(.cs)` | A janela e todos os fluxos: status, reset, manutenção, backups, informações |
+| `src/Eeprom.cs`, `src/EepromWindow.xaml(.cs)` | Lê as cópias da EEPROM já salvas, mostra e compara; não usa a impressora |
 | `src/Updates.cs` | Busca, confere e instala versões novas da interface e do motor |
 | `src/Lang.cs` | Todos os textos, em português, inglês e espanhol |
 | `src/Texts.cs` | Traduz os identificadores e códigos de erro do motor |
@@ -77,5 +78,6 @@ Um erro aqui pode danificar a impressora de alguém.
 ## Situação
 
 - Repositório público desde dezembro de 2026. A `main` não pode ser apagada nem ter o histórico reescrito; o envio direto continua permitido.
+- As mudanças entram primeiro na `dev`, por PR, e o programa de teste sai dela. A `main` só recebe da `dev` o que já foi testado.
 - A atualização da interface foi confirmada em uso real, da 1.4.0 para a 1.4.1.
 - O instalador não tem assinatura digital, então o SmartScreen pode avisar.
