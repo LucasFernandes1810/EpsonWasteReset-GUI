@@ -35,7 +35,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -Iscc <caminho> se o ISCC
 | `src/Texts.cs` | Traduz os identificadores e códigos de erro do motor |
 | `src/Theme.cs`, `src/App.xaml` | Cores dos temas claro e escuro; estilos dos controles |
 | `src/Dialog.cs` | Mensagens e confirmações |
-| `src/Settings.cs` | Idioma e tema, em `%LOCALAPPDATA%\EWR\gui-settings.json` |
+| `src/Settings.cs` | Idioma, tema e canal de atualização, em `%LOCALAPPDATA%\EWR\gui-settings.json` |
 | `installer.iss` | Instalador do Inno Setup, por usuário, sem administrador |
 
 ## Regras de segurança
@@ -62,6 +62,9 @@ Um erro aqui pode danificar a impressora de alguém.
 ## Atualização com um clique
 
 - A interface consulta `releases/latest` no GitHub, sem login, pelo número do repositório. Com o repositório privado a consulta falha em silêncio e nenhum aviso aparece.
+- Canal, na aba Registro: o estável (padrão) usa `releases/latest`; o experimental lista as Releases e pega a maior versão, incluindo pré-lançamentos. Sem escolha salva, segue a versão em uso.
+- Versão experimental: `1.5.0-dev.2`, que vem depois da `1.5.0-dev.1` e antes da `1.5.0`. Quem usa uma delas e escolhe o canal estável recebe a oferta de voltar para a última estável.
+- O canal vale só para a interface. O motor é sempre o estável.
 - O arquivo só é instalado se o SHA-256 for igual ao `digest` que o GitHub publica.
 - Interface: baixa o `EWR-Setup.exe`, executa com `/atualizar=1` e fecha; o instalador espera e reabre o programa. Só funciona na cópia instalada (com `unins000.exe`).
 - Motor: testa o `ewr.exe` novo em `atualizacao\`, exige a versão do contrato 1 e troca `ewr.exe` e `database.json` juntos, guardando os antigos como `*.anterior`.
@@ -73,7 +76,9 @@ Um erro aqui pode danificar a impressora de alguém.
 1. Subir `<Version>` em `src/EwrGui.csproj` (três números, como `1.4.1`). É a única fonte da versão.
 2. Para trocar o motor incluído, mudar juntos `EwrVersion` e `EwrSha256` em `build.ps1` e revisar `THIRD-PARTY.md`.
 3. Rodar `build.ps1` e testar o instalador por cima da versão anterior.
-4. Criar a Release com a tag `v<versão>` e o arquivo `EWR-Setup.exe`, com esse nome exato. Rascunhos e pré-lançamentos não chegam aos usuários.
+4. Criar a Release com a tag `v<versão>` e o arquivo `EWR-Setup.exe`, com esse nome exato. Rascunhos não chegam a ninguém, e pré-lançamentos só ao canal experimental.
+
+Versão experimental, a partir da `dev`: subir `<Version>` para a próxima versão estável, rodar `build.ps1 -Dev <n>` e criar a Release com a tag `v<versão>-dev.<n>`, **marcada como pré-lançamento**, com o `EWR-Setup.exe`. Sem essa marca, ela chega a todos.
 
 ## Situação
 

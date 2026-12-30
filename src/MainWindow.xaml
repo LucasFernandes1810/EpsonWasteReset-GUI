@@ -150,6 +150,13 @@
             <Button Content="{DynamicResource t.log.open}" Click="OnOpenFolder"/>
             <Button Content="{DynamicResource t.log.project}" ToolTip="{DynamicResource t.log.project.tip}" Click="OnProjectPage"/>
           </WrapPanel>
+          <DockPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <TextBlock Text="{DynamicResource t.channel}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <ComboBox x:Name="ChannelBox" Width="150" SelectionChanged="OnChannel" AutomationProperties.Name="{DynamicResource t.channel}">
+              <ComboBoxItem Content="{DynamicResource t.channel.stable}"/><ComboBoxItem Content="{DynamicResource t.channel.experimental}"/>
+            </ComboBox>
+            <TextBlock Text="{DynamicResource t.channel.note}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="12,0,0,0"/>
+          </DockPanel>
           <TextBox x:Name="LogBox" IsReadOnly="True" FontFamily="Consolas" FontSize="12" Padding="6" TextWrapping="Wrap"
                    VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{DynamicResource t.tab.log}"/>
         </DockPanel>
