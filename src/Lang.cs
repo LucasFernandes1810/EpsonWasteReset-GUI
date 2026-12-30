@@ -50,6 +50,10 @@ public static class Lang
         theme.system = Tema do Windows | Windows theme | Tema de Windows
         theme.light = Claro | Light | Claro
         theme.dark = Escuro | Dark | Oscuro
+        channel = Atualizações desta interface | Updates of this interface | Actualizaciones de esta interfaz
+        channel.stable = Estáveis | Stable | Estables
+        channel.experimental = Experimentais | Experimental | Experimentales
+        channel.note = As experimentais trazem as novidades antes, mas ainda estão em teste e podem ter falhas. | Experimental ones bring new features earlier, but are still being tested and may have faults. | Las experimentales traen las novedades antes, pero aún están en prueba y pueden tener fallos.
         printer = Impressora | Printer | Impresora
         model = Modelo | Model | Modelo
         search = Procurar | Search | Buscar
@@ -153,6 +157,11 @@ public static class Lang
         s.dump = Lendo a EEPROM. Isso pode levar alguns minutos… | Reading the EEPROM. This can take a few minutes… | Leyendo la EEPROM. Puede tardar unos minutos…
         update.text = Saiu o EWR {0} (você usa o {1}). | EWR {0} is out (you use {1}). | Salió EWR {0} (usted usa {1}).
         update.interface = Saiu a versão {0} desta interface (você usa a {1}). | Version {0} of this interface is out (you use {1}). | Salió la versión {0} de esta interfaz (usted usa la {1}).
+        update.experimental = Saiu a versão experimental {0} desta interface (você usa a {1}). | Experimental version {0} of this interface is out (you use {1}). | Salió la versión experimental {0} de esta interfaz (usted usa la {1}).
+        update.return = Você usa a versão experimental {1} desta interface. A estável mais recente é a {0}. | You use the experimental version {1} of this interface. The latest stable one is {0}. | Usted usa la versión experimental {1} de esta interfaz. La estable más reciente es la {0}.
+        update.return.q = Voltar para a versão estável? | Go back to the stable version? | ¿Volver a la versión estable?
+        update.return.now = Voltar agora | Go back now | Volver ahora
+        update.risk = Esta versão é experimental: ainda está em teste e pode ter falhas. | This version is experimental: it is still being tested and may have faults. | Esta versión es experimental: aún está en prueba y puede tener fallos.
         update.closing = O programa vai fechar, instalar a versão {0} e abrir de novo sozinho.\n\nSeus backups e preferências serão mantidos. | The program will close, install version {0} and open again by itself.\n\nYour backups and preferences are kept. | El programa se cerrará, instalará la versión {0} y se abrirá de nuevo solo.\n\nSus copias de seguridad y preferencias se conservarán.
         update.q = Atualizar a interface? | Update the interface? | ¿Actualizar la interfaz?
         u.setup = Não foi possível abrir o instalador. Um antivírus pode ter bloqueado. | The installer could not be opened. An antivirus may have blocked it. | No se pudo abrir el instalador. Un antivirus puede haberlo bloqueado.
@@ -160,6 +169,8 @@ public static class Lang
         update.now = Atualizar agora | Update now | Actualizar ahora
         update.done = O EWR foi atualizado para a versão {0}. Seus backups não foram alterados. | EWR was updated to version {0}. Your backups were not changed. | EWR se actualizó a la versión {0}. Sus copias de seguridad no cambiaron.
         update.kept = Você continua com a versão {0}, que não foi alterada. | You still have version {0}, which was not changed. | Sigue con la versión {0}, que no se modificó.
+        s.noupdate = Nenhuma atualização encontrada. | No update found. | No se encontró ninguna actualización.
+        s.update = Há uma versão disponível. | A version is available. | Hay una versión disponible.
         s.updating = Baixando e verificando a atualização… | Downloading and checking the update… | Descargando y comprobando la actualización…
         u.network = Não foi possível baixar a atualização. Verifique a internet e tente de novo. | The update could not be downloaded. Check the internet connection and try again. | No se pudo descargar la actualización. Compruebe la conexión a internet e inténtelo de nuevo.
         u.hash = O arquivo baixado não confere com o publicado no GitHub e foi descartado. | The downloaded file does not match the one published on GitHub and was discarded. | El archivo descargado no coincide con el publicado en GitHub y se descartó.

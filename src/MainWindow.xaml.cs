@@ -36,6 +36,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         LanguageBox.SelectedIndex = Array.IndexOf(Lang.Codes, Lang.Code);
         ThemeBox.SelectedIndex = Math.Max(0, Array.IndexOf(Theme.Modes, App.Settings.Theme));
+        ChannelBox.SelectedIndex = Experimental ? 1 : 0;
         SetHeaders();
         ShowView(() => AddText("first", "P"));
         SetStatus("s.starting");
@@ -75,7 +76,7 @@ public partial class MainWindow : Window
 
             SetHeaders();
             // A closed ComboBox keeps the old text until its selection changes.
-            foreach (var box in new[] { PatternBox, LevelBox, GroupBox, ThemeBox, PrinterBox }) Reselect(box);
+            foreach (var box in new[] { PatternBox, LevelBox, GroupBox, ThemeBox, ChannelBox, PrinterBox }) Reselect(box);
             ModelBox.ItemsSource = ModelBox.Items.Cast<string>().Skip(1).Prepend(T("auto")).ToList();
             if (auto) ModelBox.SelectedIndex = 0;
             else ModelBox.Text = model;
@@ -91,15 +92,45 @@ public partial class MainWindow : Window
     void ShowUpdate()
     {
         UpdateBar.Visibility = _newer is null ? Visibility.Collapsed : Visibility.Visible;
-        if (_newer is not null) UpdateText.Text = _newer.IsInterface ? T("update.interface", _newer.Version, Updates.Interface)
+        if (_newer is not null) UpdateText.Text = _newer.IsInterface ? T(InterfaceText(_newer), _newer.Version, Updates.Interface)
             : T("update.text", _newer.Version, _engine!.Version) + (_newer.Url is null ? " " + T("update.manual") : "");
         UpdateButton.Visibility = _newer?.Url is null ? Visibility.Collapsed : Visibility.Visible;
+        UpdateButton.Content = T(_newer is { IsReturn: true } ? "update.return.now" : "update.now");
+    }
+
+    static string InterfaceText(Release release) =>
+        release.IsReturn ? "update.return" : release.IsExperimental ? "update.experimental" : "update.interface";
+
+    static bool Experimental => App.Settings.Channel is { } channel ? channel == "experimental" : Updates.IsExperimental;
+
+    async Task CheckUpdatesAsync()
+    {
+        var experimental = Experimental;
+        // The interface first: its setup brings an engine along.
+        var newer = await Updates.NewInterfaceAsync(experimental) ?? await Updates.NewEngineAsync(_engine!.Version);
+        if (experimental != Experimental) return; // changed meanwhile: the later check answers
+        _newer = newer;
+        ShowUpdate();
+    }
+
+    async void OnChannel(object sender, SelectionChangedEventArgs e)
+    {
+        if (!IsLoaded || _switching || ChannelBox.SelectedIndex < 0) return;
+        App.Settings.Channel = ChannelBox.SelectedIndex == 1 ? "experimental" : "stable";
+        App.Settings.Save();
+        _newer = null; // it belonged to the other channel
+        ShowUpdate();
+        SetStatus("stage.update");
+        await CheckUpdatesAsync();
+        if (!_busy) SetStatus(_newer is null ? "s.noupdate" : "s.update");
     }
 
     async void OnUpdate(object sender, RoutedEventArgs e)
     {
         if (_busy || _newer is not { Url: not null } release) return;
-        if (release.IsInterface && !Dialog.Ask(this, T("update.q"), T("update.closing", release.Version), T("update.now"))) return;
+        if (release.IsInterface && !Dialog.Ask(this, T(release.IsReturn ? "update.return.q" : "update.q"),
+            T("update.closing", release.Version) + (release.IsExperimental ? "\n\n" + T("update.risk") : ""),
+            T(release.IsReturn ? "update.return.now" : "update.now"))) return;
         var cancel = Begin("s.updating", acts: false);
         string? problem;
         try
@@ -194,9 +225,7 @@ public partial class MainWindow : Window
         _firstSearch = SearchAsync(quiet: true);
         if (_busy) StatusButton.IsEnabled = true;
         await _firstSearch;
-        // The interface first: its setup brings an engine along.
-        _newer = await Updates.NewInterfaceAsync() ?? await Updates.NewEngineAsync(_engine.Version);
-        ShowUpdate();
+        await CheckUpdatesAsync();
     }
 
     void LoadModels()
@@ -260,7 +289,7 @@ public partial class MainWindow : Window
 
     void SetIdle(bool idle) =>
         ConnectionPanel.IsEnabled = StatusButton.IsEnabled = WasteButton.IsEnabled = InkButton.IsEnabled = MaintenancePanel.IsEnabled =
-            BackupButtons.IsEnabled = InfoButton.IsEnabled = FatalButton.IsEnabled = UpdateBar.IsEnabled = idle;
+            BackupButtons.IsEnabled = InfoButton.IsEnabled = FatalButton.IsEnabled = ChannelBox.IsEnabled = UpdateBar.IsEnabled = idle;
 
     void ShowProgress(JsonObject message)
     {

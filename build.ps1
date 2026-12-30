@@ -3,7 +3,9 @@ param(
     [string]$EwrVersion = '1.6.2',
     # SHA-256 do EWR-v<versão>-win.zip, como publicado na página de Releases do EWR.
     [string]$EwrSha256 = '57f6389c56b97053bde56b02b9a56dfba60502bb5f2627876c3826436beff7e9',
-    [string]$Iscc = 'ISCC.exe'
+    [string]$Iscc = 'ISCC.exe',
+    # Número da versão experimental: -Dev 2 gera a <Version>-dev.2. Sem ele, gera a versão estável.
+    [ValidateRange(1, 999999)][int]$Dev
 )
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -16,7 +18,8 @@ if ((Get-FileHash build\ewr.zip -Algorithm SHA256).Hash -ne $EwrSha256) { throw 
 Expand-Archive build\ewr.zip build\zip
 Copy-Item build\zip\EWR\ewr.exe, build\zip\EWR\database.json build\engine
 
-dotnet publish src -c Release -r win-x64 --self-contained true -p:DebugType=none -o build\app
+$experimental = @(if ($Dev) { "-p:EwrGuiDev=$Dev" })
+dotnet publish src -c Release -r win-x64 --self-contained true -p:DebugType=none @experimental -o build\app
 if ($LASTEXITCODE) { throw 'dotnet publish falhou.' }
 & $Iscc /Q "/DEngineDir=$PSScriptRoot\build\engine" "/DEngineVersion=$EwrVersion" installer.iss
 if ($LASTEXITCODE) { throw 'O Inno Setup falhou.' }

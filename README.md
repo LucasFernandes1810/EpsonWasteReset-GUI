@@ -19,6 +19,7 @@ Este projeto não tem ligação com o autor do EWR nem com a Seiko Epson. Epson 
 - Conexão por USB ou pela rede, com atalho para a página de configuração da impressora na rede.
 - Português, inglês e espanhol; tema claro e escuro.
 - Avisa quando sai uma versão nova da interface ou do EWR e a instala com um clique.
+- Na aba **Registro**, permite escolher entre atualizações estáveis (o padrão) e experimentais, que chegam antes mas ainda estão em teste.
 
 ## Instalar
 

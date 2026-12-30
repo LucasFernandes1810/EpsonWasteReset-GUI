@@ -9,6 +9,8 @@
     <RootNamespace>EwrGui</RootNamespace>
     <ApplicationIcon>icon.ico</ApplicationIcon>
     <Version>1.5.0</Version>
+    <!-- build.ps1 -Dev 2 makes the experimental 1.5.0-dev.2 out of 1.5.0. -->
+    <Version Condition="'$(EwrGuiDev)' != ''">$(Version)-dev.$(EwrGuiDev)</Version>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
   </PropertyGroup>
