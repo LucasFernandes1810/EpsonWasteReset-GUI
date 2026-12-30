@@ -478,8 +478,7 @@ public partial class MainWindow : Window
             body.Append(T("r.count", writes.Count) + " ");
         body.Append(T("r.tail"));
 
-        if (!Dialog.Ask(this, T(ink ? "r.q.ink" : "r.q.waste"), body.ToString(),
-                T("r.ok"), ink ? T("r.word") : null))
+        if (!Dialog.Ask(this, T(ink ? "r.q.ink" : "r.q.waste"), body.ToString(), T("yes"), T("no")))
         {
             SetStatus("s.nothing");
             return;
@@ -527,11 +526,11 @@ public partial class MainWindow : Window
     }
 
     async void OnPowerClean(object sender, RoutedEventArgs e) =>
-        await MaintainAsync(T("charge.q"), T("charge.body"), T("charge.ok"), T("charge.word"), "--power-clean");
+        await MaintainAsync(T("charge.q"), T("charge.body"), T("yes"), T("no"), "--power-clean");
 
-    async Task MaintainAsync(string title, string body, string action, string? word, params string[] command)
+    async Task MaintainAsync(string title, string body, string action, string? decline, params string[] command)
     {
-        if (!Dialog.Ask(this, title, T("maint.body", PrinterBox.SelectedItem, ModelBox.Text, body), action, word)) return;
+        if (!Dialog.Ask(this, title, T("maint.body", PrinterBox.SelectedItem, ModelBox.Text, body), action, decline)) return;
         var result = await RunAsync("s.working", true, ReadArgs(command).Concat(["--yes", "--no-update"]));
         if (result is null) return;
         ClearStatus("stale.changed");

@@ -60,6 +60,8 @@ public static class Lang
         updatedb = Atualizar banco de dados ao ler o status | Update the database when reading status | Actualizar la base de datos al leer el estado
         cancel = Cancelar | Cancel | Cancelar
         ok = OK | OK | Aceptar
+        yes = Sim | Yes | Sí
+        no = Não | No | No
         tab.reset = Reset | Reset | Reset
         tab.maintenance = Manutenção | Maintenance | Mantenimiento
         tab.backups = Backups | Backups | Copias de seguridad
@@ -98,8 +100,6 @@ public static class Lang
         charge.b = Carga de tinta (Ink Charge)… | Ink Charge… | Carga de tinta (Ink Charge)…
         charge.q = Fazer a carga de tinta (Ink Charge)? | Run the Ink Charge? | ¿Hacer la carga de tinta (Ink Charge)?
         charge.body = Gasta MUITA tinta e enche bastante as almofadas. Confira se há tinta suficiente em todas as cores. | Uses A LOT of ink and fills the waste pads considerably. Check that every color has enough ink. | Gasta MUCHA tinta y llena bastante las almohadillas. Compruebe que haya tinta suficiente de todos los colores.
-        charge.ok = Fazer carga de tinta | Run Ink Charge | Hacer carga de tinta
-        charge.word = CARGA | CHARGE | CARGA
         maint.body = Conexão: {0}\nModelo: {1}\n\n{2}\n\nNão desligue a impressora durante o processo. | Connection: {0}\nModel: {1}\n\n{2}\n\nDo not turn the printer off during the process. | Conexión: {0}\nModelo: {1}\n\n{2}\n\nNo apague la impresora durante el proceso.
         maint.done = A impressora terminou. | The printer has finished. | La impresora ha terminado.
         backup.p = Antes de cada gravação, o EWR salva os valores anteriores. Restaurar um backup desfaz o reset: se as almofadas estavam cheias, a impressora voltará a avisar. | EWR saves the previous values before every write. Restoring a backup undoes the reset: if the pads were full, the printer will say so again. | Antes de cada escritura, EWR guarda los valores anteriores. Restaurar una copia deshace el reset: si las almohadillas estaban llenas, la impresora volverá a avisar.
@@ -186,8 +186,6 @@ public static class Lang
         busy.body = Aguarde: a impressora está recebendo comandos. Interromper agora pode deixá-la em um estado incompleto. | Please wait: the printer is receiving commands. Stopping now could leave it in an incomplete state. | Espere: la impresora está recibiendo comandos. Interrumpir ahora puede dejarla en un estado incompleto.
         failed.title = Não concluído | Not completed | No completado
         ready.title = Pronto | Done | Listo
-        type = Digite {0} para continuar: | Type {0} to continue: | Escriba {0} para continuar:
-        type.name = Palavra de confirmação | Confirmation word | Palabra de confirmación
         pads.h = Almofadas de tinta residual | Waste ink pads | Almohadillas de tinta residual
         pads.nolimit = {0} (sem limite conhecido) | {0} (no known limit) | {0} (sin límite conocido)
         pads.value = {0}% ({1} de {2}) | {0}% ({1} of {2}) | {0}% ({1} de {2})
@@ -212,8 +210,6 @@ public static class Lang
         r.tail = Um backup será salvo antes. Não desligue a impressora durante o processo. | A backup is saved first. Do not turn the printer off during the process. | Antes se guardará una copia. No apague la impresora durante el proceso.
         r.q.ink = Zerar o nível dos cartuchos? | Reset the cartridge levels? | ¿Reiniciar el nivel de los cartuchos?
         r.q.waste = Zerar os contadores das almofadas? | Reset the waste pad counters? | ¿Reiniciar los contadores de las almohadillas?
-        r.ok = Zerar agora | Reset now | Reiniciar ahora
-        r.word = ZERAR | RESET | REINICIAR
         r.done = Reset concluído e conferido. | Reset completed and verified. | Reset completado y verificado.
         r.same = A impressora já tinha esses valores. Nada precisou ser gravado. | The printer already held these values. Nothing had to be written. | La impresora ya tenía esos valores. No fue necesario escribir nada.
         r.partial = A impressora confirmou a gravação, mas nem todos os valores puderam ser lidos de volta. Leia o status depois de religá-la. | The printer acknowledged the write, but not every value could be read back. Read the status after turning it back on. | La impresora confirmó la escritura, pero no se pudieron releer todos los valores. Lea el estado después de reiniciarla.
