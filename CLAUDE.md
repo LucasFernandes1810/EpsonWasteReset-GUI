@@ -20,7 +20,7 @@ powershell -ExecutionPolicy Bypass -File build.ps1   # -Iscc <caminho> se o ISCC
 ```
 
 - `build.ps1` apaga e recria a pasta `build`.
-- Não há testes automatizados nem CI. Avisos do compilador são erros (`TreatWarningsAsErrors`).
+- Não há testes automatizados. O GitHub Actions monta o instalador em cada PR para a `dev`. Avisos do compilador são erros (`TreatWarningsAsErrors`).
 - No Linux dá para compilar, mas não executar: `dotnet build src -p:EnableWindowsTargeting=true`. O SDK precisa ser o da Microsoft; o pacote do Ubuntu não traz o WindowsDesktop.
 
 ## Onde fica cada coisa
@@ -80,11 +80,11 @@ Um erro aqui pode danificar a impressora de alguém.
 3. Rodar `build.ps1` e testar o instalador por cima da versão anterior.
 4. Criar a Release com a tag `v<versão>` e o arquivo `EWR-Setup.exe`, com esse nome exato. Rascunhos não chegam a ninguém, e pré-lançamentos só ao canal experimental.
 
-Versão experimental, a partir da `dev`: subir `<Version>` para a próxima versão estável, rodar `build.ps1 -Dev <n>` e criar a Release com a tag `v<versão>-dev.<n>`, **marcada como pré-lançamento**, com o `EWR-Setup.exe`. Sem essa marca, ela chega a todos.
+Versão experimental: sai sozinha a cada mudança na `dev`, pelo `.github/workflows/experimental.yml`, sempre como pré-lançamento. O `<n>` de `-dev.<n>` é o número da execução, então renomear o arquivo reinicia a contagem. Num PR para a `dev`, ele só monta o instalador. Depois de publicar uma estável, subir `<Version>` na `dev` para a próxima, senão a publicação falha.
 
 ## Situação
 
 - Repositório público desde dezembro de 2026. A `main` não pode ser apagada nem ter o histórico reescrito; o envio direto continua permitido.
-- As mudanças entram primeiro na `dev`, por PR, e o programa de teste sai dela. A `main` só recebe da `dev` o que já foi testado.
+- As mudanças entram primeiro na `dev`, por PR, e viram uma versão experimental para o Lucas testar. A `main` só recebe da `dev` o que já foi testado.
 - A atualização da interface foi confirmada em uso real, da 1.4.0 para a 1.4.1.
 - O instalador não tem assinatura digital, então o SmartScreen pode avisar.

@@ -1,0 +1,85 @@
+# Cada mudança na dev vira uma versão experimental, publicada como pré-lançamento.
+# Num PR para a dev, só monta o instalador, sem publicar.
+# Não renomear este arquivo: o número da versão (-dev.N) é a contagem de execuções dele.
+name: Versão experimental
+
+on:
+  push:
+    branches: [dev]
+    paths-ignore: ['**.md', 'docs/**']
+  pull_request:
+    branches: [dev]
+    paths-ignore: ['**.md', 'docs/**']
+
+permissions:
+  contents: read
+
+jobs:
+  montar:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    outputs:
+      versao: ${{ steps.versao.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Montar o instalador
+        shell: powershell
+        run: .\build.ps1 -Dev $env:GITHUB_RUN_NUMBER -Iscc "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+      - name: Ler a versão montada
+        id: versao
+        shell: pwsh
+        run: |
+          $versao = (Get-Item build\app\EWR-GUI.exe).VersionInfo.ProductVersion.Split('+')[0]
+          if ($versao -notmatch "^\d+\.\d+\.\d+-dev\.$env:GITHUB_RUN_NUMBER$") { throw "Versão inesperada: $versao" }
+          "versao=$versao" >> $env:GITHUB_OUTPUT
+          $versao
+      - uses: actions/upload-artifact@v7
+        with:
+          name: EWR-Setup
+          path: build/EWR-Setup.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  publicar:
+    if: github.event_name == 'push'
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSAO: ${{ needs.montar.outputs.versao }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: EWR-Setup
+      - name: Publicar como pré-lançamento
+        run: |
+          estavel="v${VERSAO%%-dev.*}"
+          if git rev-parse -q --verify "refs/tags/$estavel" >/dev/null; then
+            echo "::error::A $estavel já saiu. Suba a <Version> em src/EwrGui.csproj para a próxima."
+            exit 1
+          fi
+          ultima=$(git describe --tags --abbrev=0 --match 'v*' --exclude '*-dev.*')
+          {
+            echo "**Versão experimental:** ainda está em teste e pode ter falhas. Para o uso normal, prefira a [versão estável](https://github.com/$GITHUB_REPOSITORY/releases/latest)."
+            echo
+            echo "Mudanças desde a $ultima:"
+            echo
+            git log --no-merges --format='- %s' "$ultima..HEAD"
+            echo
+            echo 'Quem já usa uma versão experimental recebe o aviso ao abrir o programa. Para instalar pela primeira vez, baixe o `EWR-Setup.exe` abaixo: ele instala por cima da versão atual e mantém os backups.'
+          } > notas.md
+          # A Release fica em rascunho até o arquivo terminar de subir.
+          gh release create "v$VERSAO" EWR-Setup.exe --prerelease --latest=false \
+            --target "$GITHUB_SHA" --title "EWR-GUI $VERSAO (experimental)" --notes-file notas.md
