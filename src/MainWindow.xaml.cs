@@ -75,7 +75,7 @@ public partial class MainWindow : Window
 
             SetHeaders();
             // A closed ComboBox keeps the old text until its selection changes.
-            foreach (var box in new[] { LevelBox, GroupBox, ThemeBox, PrinterBox }) Reselect(box);
+            foreach (var box in new[] { PatternBox, LevelBox, GroupBox, ThemeBox, PrinterBox }) Reselect(box);
             ModelBox.ItemsSource = ModelBox.Items.Cast<string>().Skip(1).Prepend(T("auto")).ToList();
             if (auto) ModelBox.SelectedIndex = 0;
             else ModelBox.Text = model;
@@ -355,6 +355,7 @@ public partial class MainWindow : Window
     // What is on screen belongs to the printer it was read from.
     void OnTargetChanged(object sender, SelectionChangedEventArgs e)
     {
+        PageButton.IsEnabled = PrinterIp() is not null;
         if (!IsLoaded || _busy || _switching) return;
         ClearStatus("stale.target");
         _info = null;
@@ -543,8 +544,13 @@ public partial class MainWindow : Window
 
     // ---------------------------------------------------------- maintenance
 
-    async void OnNozzle(object sender, RoutedEventArgs e) =>
-        await MaintainAsync(T("nozzle.q"), T("nozzle.p"), T("nozzle.ok"), null, "--nozzle-check");
+    async void OnNozzle(object sender, RoutedEventArgs e)
+    {
+        var pattern = (ComboBoxItem)PatternBox.SelectedItem;
+        string[] command = pattern.Tag is string variant ? ["--nozzle-check", variant] : ["--nozzle-check"];
+        await MaintainAsync(T("nozzle.q"), T("nozzle.body", pattern.Content, T(pattern.Tag is null ? "nozzle.p" : "nozzle.alt")),
+            T("nozzle.ok"), null, command);
+    }
 
     async void OnClean(object sender, RoutedEventArgs e)
     {
@@ -667,6 +673,15 @@ public partial class MainWindow : Window
         _info = result.Ok ? result.Data : null;
         RenderInfo();
         Failed(result);
+    }
+
+    /// <summary>The address of the selected network printer; null over USB, which has no web page to open.</summary>
+    IPAddress? PrinterIp() =>
+        TargetArgs() is ["--ip", var address] && IPAddress.TryParse(address, out var ip) ? ip : null;
+
+    void OnPrinterPage(object sender, RoutedEventArgs e)
+    {
+        if (PrinterIp() is { } ip) OpenFolder($"http://{ip}/");
     }
 
     void RenderInfo()
