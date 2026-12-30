@@ -720,14 +720,17 @@ public partial class MainWindow : Window
     {
         // Always read again: an error may have happened since the last reading.
         if (await ReadInfoAsync() && _info is { } data)
-            new FatalWindow(new FatalErrors(data, Path.Combine(_engine!.Folder, "database.json"))) { Owner = this }.ShowDialog();
+            new FatalWindow(new FatalErrors(data, InfoSource(data))) { Owner = this }.ShowDialog();
     }
+
+    InfoBytes InfoSource(JsonObject info) => new(Path.Combine(_engine!.Folder, "database.json"), info.Str("model") ?? "");
 
     async Task<bool> ReadInfoAsync()
     {
         var result = await RunAsync("s.reading", false, ReadArgs("--info", "--no-update"));
         if (result is null) return false;
         _info = result.Ok ? result.Data : null;
+        if (_info is not null) InfoSource(_info).Fix(_info);
         RenderInfo();
         return !Failed(result);
     }

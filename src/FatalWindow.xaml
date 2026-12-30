@@ -12,7 +12,7 @@
       <DataGrid.Columns>
         <DataGridTextColumn Binding="{Binding Kind}" Width="110"/>
         <DataGridTextColumn Binding="{Binding Slot}" Width="80"/>
-        <DataGridTextColumn Binding="{Binding Code}" Width="100"/>
+        <DataGridTextColumn Binding="{Binding Code}" Width="130"/>
         <DataGridTextColumn Binding="{Binding Meaning}" Width="*">
           <DataGridTextColumn.ElementStyle>
             <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/></Style>

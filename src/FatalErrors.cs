@@ -1,5 +1,3 @@
-using System.IO;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
@@ -45,6 +43,12 @@ public sealed partial class FatalErrors
     [GeneratedRegex(@"^(L(11|13|21|22|30|31|35|36)\d|L4(15|16)\d|L6(16|17|19)\d|ET-(27[056]0|37[056]0|47[56]0))$")]
     private static partial Regex Documented();
 
+    // Read from a real L3150 and compared with what WIC Reset says of the same errors.
+    static readonly HashSet<int> SeenOnL3150 = [21, 31, 41, 100016];
+
+    [GeneratedRegex(@"^L315[01]$")]
+    private static partial Regex L3150();
+
     // Office and photo printers have parts these lists do not cover.
     [GeneratedRegex(@"^(L|ET-)\d")]
     private static partial Regex Tank();
@@ -56,55 +60,39 @@ public sealed partial class FatalErrors
     /// <summary>Whether a meaning shown comes from the list of another model.</summary>
     public bool Likely { get; }
 
-    public FatalErrors(JsonObject info, string database)
+    public FatalErrors(JsonObject info, InfoBytes source)
     {
         Model = info.Str("model") ?? "";
         var logged = info.Items("fatal_errors").ToList();
         Known = logged.Count > 0;
-        var bytes = CodeBytes(database, Model);
+        var bytes = source.ErrorBytes;
         var rows = new List<FatalRow>();
         foreach (var error in logged)
         {
             if (error.Num("code") is not { } code || code == 0) continue;
             var kind = error.Str("kind") ?? "";
-            var (shown, key) = code < 0 ? (Lang.T("unread"), null) : Read(kind, (int)code, bytes);
+            var (shown, key, confirmed) = code < 0 ? (Lang.T("unread"), null, false) : Read(kind, (int)code, bytes);
             if (!Tank().IsMatch(Model)) key = null;
-            Likely |= key is not null && !Documented().IsMatch(Model);
+            Likely |= key is not null && !Documented().IsMatch(Model) && !(confirmed && L3150().IsMatch(Model));
             rows.Add(new FatalRow(Texts.Kind(kind), error.Num("slot"), shown, code < 0 ? "" : key is null ? Lang.T("fatal.unknown") : Meaning(key)));
         }
         Rows = rows;
     }
 
-    static (string Shown, string? Key) Read(string kind, int code, int? bytes)
+    static (string Shown, string? Key, bool Confirmed) Read(string kind, int code, int bytes)
     {
         var part = kind switch { "printer" => 0, "scanner" => 1, "general" => 2, _ => -1 };
         if (bytes == 2 && part >= 0)
         {
             var full = part * 100000 + code;
-            return ($"{full:D6}", SixDigits.GetValueOrDefault(full));
+            // Both forms: other tools show the stored number, the manuals the six digits.
+            return ($"0x{code:X2} ({full:D6})", SixDigits.GetValueOrDefault(full), SeenOnL3150.Contains(full));
         }
         var list = bytes != 1 ? null : part == 0 ? OneByte : part == 1 ? OneByteScanner : null;
-        return ($"0x{code:X2}", list?.GetValueOrDefault(code));
+        return ($"0x{code:X2}", list?.GetValueOrDefault(code), false);
     }
 
     /// <summary>"part fault" is a sentence made of two texts; a single word is a text of its own.</summary>
     static string Meaning(string key) =>
         key.Split(' ') is [var part, var fault] ? $"{Lang.T("fatal.part." + part)}: {Lang.T("fatal.fault." + fault)}" : Lang.T("fatal." + key);
-
-    /// <summary>How many bytes the model keeps for each printer error, which tells the two code lists apart; null when unknown.</summary>
-    static int? CodeBytes(string database, string model)
-    {
-        try
-        {
-            var root = JsonNode.Parse(File.ReadAllText(database));
-            var entry = root?["models"]?[model];
-            // An entry's own keys win over those of its family.
-            var owner = entry?["fatal"] is not null || entry.Str("spec") is not { } name ? entry : root?["specs"]?[name];
-            return (owner.Items("fatal").FirstOrDefault(f => f.Str("kind") == "printer")?["addresses"] as JsonArray)?.Count;
-        }
-        catch (Exception e) when (e is IOException or JsonException or InvalidOperationException or UnauthorizedAccessException)
-        {
-            return null;
-        }
-    }
 }
