@@ -75,7 +75,12 @@
           <StackPanel x:Name="MaintenancePanel" Margin="18">
             <TextBlock Style="{StaticResource H}" Text="{DynamicResource t.nozzle.h}"/>
             <TextBlock Style="{StaticResource P}" Text="{DynamicResource t.nozzle.p}"/>
-            <Button Content="{DynamicResource t.nozzle.b}" HorizontalAlignment="Left" Click="OnNozzle"/>
+            <StackPanel Orientation="Horizontal">
+              <ComboBox x:Name="PatternBox" Width="150" Margin="0,0,8,0" SelectedIndex="0" ToolTip="{DynamicResource t.pattern.tip}" AutomationProperties.Name="{DynamicResource t.pattern}">
+                <ComboBoxItem Content="{DynamicResource t.pattern.standard}"/><ComboBoxItem Content="{DynamicResource t.pattern.alt}" Tag="alt"/>
+              </ComboBox>
+              <Button Content="{DynamicResource t.nozzle.b}" Click="OnNozzle"/>
+            </StackPanel>
             <Separator Margin="0,18"/>
             <TextBlock Style="{StaticResource H}" Text="{DynamicResource t.clean.h}"/>
             <TextBlock Style="{StaticResource P}" Text="{DynamicResource t.clean.p}"/>
@@ -122,7 +127,11 @@
 
       <TabItem Header="{DynamicResource t.tab.info}">
         <DockPanel Margin="18">
-          <Button x:Name="InfoButton" DockPanel.Dock="Bottom" Content="{DynamicResource t.info.read}" HorizontalAlignment="Left" Margin="0,14,0,0" Click="OnInfo"/>
+          <WrapPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+            <Button x:Name="InfoButton" Content="{DynamicResource t.info.read}" Click="OnInfo"/>
+            <Button x:Name="PageButton" Content="{DynamicResource t.page.b}" IsEnabled="False" Click="OnPrinterPage"
+                    ToolTip="{DynamicResource t.page.tip}" ToolTipService.ShowOnDisabled="True"/>
+          </WrapPanel>
           <DataGrid x:Name="InfoGrid" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column"
                     GridLinesVisibility="Horizontal" RowHeight="28">
             <DataGrid.Columns>

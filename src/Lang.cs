@@ -75,9 +75,15 @@ public static class Lang
         stale.changed = Os valores podem ter mudado. Clique em “Ler status” para ler de novo. | The values may have changed. Click “Read status” to read them again. | Los valores pueden haber cambiado. Haga clic en “Leer estado” para leerlos de nuevo.
         nozzle.h = Verificação dos bicos | Nozzle check | Prueba de inyectores
         nozzle.p = Imprime o padrão de teste. Coloque papel comum na bandeja. | Prints the test pattern. Load plain paper. | Imprime el patrón de prueba. Cargue papel normal.
+        nozzle.alt = Imprime o padrão alternativo, que só alguns modelos têm. Coloque papel comum na bandeja. | Prints the alternate pattern, which only some models have. Load plain paper. | Imprime el patrón alternativo, que solo tienen algunos modelos. Cargue papel normal.
+        nozzle.body = Padrão: {0}.\n{1} | Pattern: {0}.\n{1} | Patrón: {0}.\n{1}
         nozzle.b = Imprimir teste de bicos… | Print nozzle check… | Imprimir prueba…
         nozzle.q = Imprimir o teste de bicos? | Print the nozzle check? | ¿Imprimir la prueba de inyectores?
         nozzle.ok = Imprimir | Print | Imprimir
+        pattern = Padrão do teste | Test pattern | Patrón de prueba
+        pattern.tip = O padrão alternativo só existe em alguns modelos | The alternate pattern exists only on some models | El patrón alternativo solo existe en algunos modelos
+        pattern.standard = Padrão comum | Standard pattern | Patrón estándar
+        pattern.alt = Padrão alternativo | Alternate pattern | Patrón alternativo
         clean.h = Limpeza da cabeça | Head cleaning | Limpieza del cabezal
         clean.p = Gasta tinta, e essa tinta vai para as almofadas. Nem todos os modelos aceitam todas as intensidades. | Uses ink, and that ink goes into the waste pads. Not every model accepts every level. | Gasta tinta, que va a las almohadillas. No todos los modelos aceptan todas las intensidades.
         clean.b = Limpar cabeça… | Clean head… | Limpiar cabezal…
@@ -148,6 +154,8 @@ public static class Lang
         col.item = Item | Item | Elemento
         col.value = Valor | Value | Valor
         info.read = Ler informações | Read information | Leer información
+        page.b = Abrir página da impressora | Open printer page | Abrir página de la impresora
+        page.tip = Abre no navegador a página de configuração da impressora. Só para impressoras escolhidas pela rede. | Opens the printer's settings page in the browser. Only for printers selected over the network. | Abre en el navegador la página de configuración de la impresora. Solo para impresoras elegidas por la red.
         info.serial = Número de série | Serial number | Número de serie
         info.fatal = Erro fatal registrado ({0}, posição {1}) | Logged fatal error ({0}, slot {1}) | Error fatal registrado ({0}, posición {1})
         kind.printer = impressora | printer | impresora
