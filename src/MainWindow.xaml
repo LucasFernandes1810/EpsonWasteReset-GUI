@@ -109,6 +109,7 @@
           <WrapPanel x:Name="BackupButtons" DockPanel.Dock="Bottom" Margin="0,14,0,0">
             <Button Content="{DynamicResource t.backup.restore}" Click="OnRestore"/>
             <Button Content="{DynamicResource t.dump.b}" ToolTip="{DynamicResource t.dump.tip}" Click="OnDump"/>
+            <Button Content="{DynamicResource t.ee.b}" ToolTip="{DynamicResource t.ee.tip}" Click="OnView"/>
             <Button Content="{DynamicResource t.backup.refresh}" Click="OnRefreshBackups"/>
             <Button Content="{DynamicResource t.backup.open}" Click="OnOpenBackups"/>
           </WrapPanel>

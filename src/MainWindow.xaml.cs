@@ -612,13 +612,32 @@ public partial class MainWindow : Window
 
     static (DateTimeOffset, BackupRow) ReadDump(string file)
     {
-        // "# key: value" lines, then the bytes; an unread one is "--".
-        var lines = File.ReadAllLines(file);
-        string? Header(string key) => lines.FirstOrDefault(l => l.StartsWith($"# {key}: "))?[(key.Length + 4)..];
-        var partial = lines.Any(l => !l.StartsWith('#') && l.Contains(",--"));
-        if (!DateTimeOffset.TryParse(Header("created"), out var when)) when = File.GetLastWriteTime(file);
-        return (when, new BackupRow(when.LocalDateTime.ToString("g", Lang.Culture), Header("model") ?? "", Header("serial") ?? "",
-            T(partial ? "target.partial" : "target.dump"), Path.GetFileName(file), file, IsDump: true));
+        var copy = EepromCopy.Load(file);
+        return (copy.When, new BackupRow(copy.Date, copy.Model, copy.Serial, T(copy.Partial ? "target.partial" : "target.dump"),
+            Path.GetFileName(file), file, IsDump: true));
+    }
+
+    /// <summary>Opens the selected EEPROM copy, or the newest one.</summary>
+    void OnView(object sender, RoutedEventArgs e)
+    {
+        List<EepromCopy> copies;
+        try
+        {
+            copies = Directory.EnumerateFiles(_engine!.Folder, "ewr_dump_*.txt").Select(EepromCopy.Load)
+                .Where(c => c.Values.Count > 0).OrderByDescending(c => c.When).ToList();
+        }
+        catch (Exception x) when (x is IOException or UnauthorizedAccessException)
+        {
+            ShowError(x.Message);
+            return;
+        }
+        if (copies.Count == 0)
+        {
+            ShowError(T("ee.empty"));
+            return;
+        }
+        var first = copies.FirstOrDefault(c => c.Path == (BackupGrid.SelectedItem as BackupRow)?.Path) ?? copies[0];
+        new EepromWindow(copies, first, Path.Combine(_engine.Folder, "database.json")) { Owner = this }.ShowDialog();
     }
 
     async void OnDump(object sender, RoutedEventArgs e)
