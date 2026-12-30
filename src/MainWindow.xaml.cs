@@ -24,7 +24,8 @@ public partial class MainWindow : Window
 
     Engine? _engine;
     CancellationTokenSource? _cancel;
-    bool _busy, _writing, _switching;
+    bool _busy, _writing, _switching, _databaseChecked;
+    Task? _firstSearch;
     Action _status = () => { };
     Action _view = () => { };
     JsonObject? _info;
@@ -127,6 +128,7 @@ public partial class MainWindow : Window
         }
         _newer = null;
         ShowUpdate();
+        _databaseChecked = false; // the release brought its own database, maybe an older one
         LoadModels();
         await SearchAsync(quiet: true); // also reads the new version for the title
         Dialog.Show(this, T("ready.title"), T("update.done", release.Version));
@@ -188,7 +190,10 @@ public partial class MainWindow : Window
         _engine.Progress += message => Dispatcher.BeginInvoke(() => ShowProgress(message));
         LoadModels();
         LoadBackups();
-        await SearchAsync(quiet: true);
+        // Reading the status may cut this search short, so its button stays available.
+        _firstSearch = SearchAsync(quiet: true);
+        if (_busy) StatusButton.IsEnabled = true;
+        await _firstSearch;
         // The interface first: its setup brings an engine along.
         _newer = await Updates.NewInterfaceAsync() ?? await Updates.NewEngineAsync(_engine.Version);
         ShowUpdate();
@@ -254,7 +259,7 @@ public partial class MainWindow : Window
     }
 
     void SetIdle(bool idle) =>
-        ConnectionPanel.IsEnabled = ResetButtons.IsEnabled = MaintenancePanel.IsEnabled =
+        ConnectionPanel.IsEnabled = StatusButton.IsEnabled = WasteButton.IsEnabled = InkButton.IsEnabled = MaintenancePanel.IsEnabled =
             BackupButtons.IsEnabled = InfoButton.IsEnabled = UpdateBar.IsEnabled = idle;
 
     void ShowProgress(JsonObject message)
@@ -309,7 +314,7 @@ public partial class MainWindow : Window
     async Task SearchAsync(bool quiet)
     {
         var result = await RunAsync("s.search", false, ["--list", "--no-update"]);
-        if (result is null) return;
+        if (result is null || result.Code == "cancelled") return;
 
         var usb = result.Data.Items("interfaces").ToList();
         var net = result.Data.Items("network_printers").ToList();
@@ -358,15 +363,39 @@ public partial class MainWindow : Window
 
     // --------------------------------------------------------------- status
 
-    async void OnStatus(object sender, RoutedEventArgs e) => await StatusAsync(UpdateBox.IsChecked == true);
+    async void OnStatus(object sender, RoutedEventArgs e) => await StatusAsync();
 
-    async Task StatusAsync(bool update)
+    async Task StatusAsync()
     {
-        var args = ReadArgs("--status");
-        var result = await RunAsync("s.reading", false, update ? args : args.Append("--no-update"));
+        // The search only reads, so it can be stopped at any point.
+        var early = _firstSearch is { IsCompleted: false };
+        if (early)
+        {
+            StatusButton.IsEnabled = false;
+            _cancel?.Cancel();
+            await _firstSearch!;
+        }
+
+        var result = await ReadStatusAsync();
+        // Nothing was read over USB and the search had been cut short: the printer may be on the network.
+        if (early && result is { Ok: false, Code: not "cancelled" })
+        {
+            await SearchAsync(quiet: true);
+            if (TargetArgs().Length > 0) result = await ReadStatusAsync();
+        }
         if (result is null) return;
         if (Failed(result)) ClearStatus("stale.failed");
         else ShowView(() => RenderStatus(result.Data));
+    }
+
+    /// <summary>Only the first reading looks for a newer database: the engine waits for the network before the printer.</summary>
+    async Task<EngineResult?> ReadStatusAsync()
+    {
+        var update = UpdateBox.IsChecked == true && !_databaseChecked;
+        var args = ReadArgs("--status");
+        var result = await RunAsync("s.reading", false, update ? args : args.Append("--no-update"));
+        if (update && result is { Code: not "cancelled" }) _databaseChecked = true;
+        return result;
     }
 
     void ClearStatus(string key) => ShowView(() => AddText(key, "P"));
